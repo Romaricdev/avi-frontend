@@ -1,29 +1,60 @@
 /**
- * PCAVI - Page d'accueil
- * Setup initial - Aucune logique métier
+ * Dashboard PCAVI — Page d'accueil
  */
-export default function Home() {
+
+import { FileText, Clock, CheckCircle, AlertCircle } from 'lucide-react';
+import { MainLayout } from '@/components/layout';
+import { StatCard, RecentActivity, QuickActions } from '@/components/dashboard';
+
+export default function DashboardPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-24">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold text-primary-600 mb-4">
-          PCAVI — Setup initial
-        </h1>
-        <p className="text-lg text-gray-600 mb-8">
-          Plateforme de Collecte Interne
-        </p>
-        <div className="bg-gray-100 rounded-lg p-6 max-w-md">
-          <p className="text-sm text-gray-500">
-            Cette page est un placeholder.
-            <br />
-            Les fonctionnalités métier seront implémentées dans les phases suivantes.
-          </p>
+    <MainLayout title="Tableau de bord">
+      {/* Stats Cards */}
+      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard
+          title="Total dépêches"
+          value={248}
+          description="Toutes les dépêches"
+          icon={FileText}
+          variant="primary"
+        />
+        <StatCard
+          title="En attente"
+          value={12}
+          description="À valider"
+          icon={Clock}
+          variant="warning"
+          trend={{ value: 8, isPositive: false }}
+        />
+        <StatCard
+          title="Validées"
+          value={189}
+          description="Publiées"
+          icon={CheckCircle}
+          variant="success"
+          trend={{ value: 12, isPositive: true }}
+        />
+        <StatCard
+          title="Rejetées"
+          value={5}
+          description="Ce mois"
+          icon={AlertCircle}
+          variant="default"
+        />
+      </div>
+
+      {/* Main Content Grid */}
+      <div className="grid gap-6 lg:grid-cols-3">
+        {/* Recent Activity - Takes 2 columns */}
+        <div className="lg:col-span-2">
+          <RecentActivity />
         </div>
-        <div className="mt-8 text-xs text-gray-400">
-          Port: 3001 | MINCOM AVI v0.0.1
+
+        {/* Quick Actions - Takes 1 column */}
+        <div>
+          <QuickActions />
         </div>
       </div>
-    </main>
+    </MainLayout>
   );
 }
-
