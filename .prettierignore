@@ -1,0 +1,23 @@
+# Build outputs
+dist
+.next
+out
+build
+
+# Dependencies
+node_modules
+.pnpm-store
+
+# Lock files
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Generated
+*.generated.*
+prisma/migrations
+
+# Misc
+.turbo
+coverage
+

@@ -1,0 +1,23 @@
+// Prisma Schema - MINCOM AVI
+// Ce fichier est volontairement minimaliste.
+// Les modèles métier seront ajoutés dans les phases suivantes.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Placeholder model - À remplacer par les vrais modèles métier
+// Ce modèle existe uniquement pour que Prisma puisse générer le client
+model Placeholder {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("_placeholder")
+}
+

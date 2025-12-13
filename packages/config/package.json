@@ -1,0 +1,24 @@
+{
+  "name": "@avi/config",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Configurations partagées ESLint, TypeScript et Prettier",
+  "main": "index.js",
+  "files": [
+    "eslint",
+    "typescript",
+    "*.js",
+    "*.json"
+  ],
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.55.0",
+    "eslint-config-next": "^14.0.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.0",
+    "eslint-plugin-react": "^7.33.0",
+    "eslint-plugin-react-hooks": "^4.6.0"
+  }
+}
+

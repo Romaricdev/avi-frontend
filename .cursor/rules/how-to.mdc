@@ -1,0 +1,17 @@
+---
+alwaysApply: true
+---
+– Prioriser la stabilité et cohérence du codebase
+– S’assurer que l’IA garde la vision produit sur toutes les phases
+- lorsque nous faisons une implémentation et que les rules causent des incohérentes ou des bugs ou des soucis, et que nous parvenons à le resoudre, mets à jour le/les rules concernés pour ne pas impacter la suite du développementet optimiser notre avancement
+
+## 🔷 Interdictions strictes
+- Pas de refactor global sans validation.
+- Pas de suppression de composants du design system.
+- Pas d’ajout d’APIs backend critiques non validées.
+- Toute implémentation backend qui doit impacter une interface front existante doit se faire conformément à l'interface existante, et ne doit en aucun cas altérer le rendu ui ou l'interface ui telle qu'elle a été construite et validé. Dans le cas ou l'implémentation nécessite de modifier la vue front existante, demander la validation et essayer d'apporter le moins de changement ui possible et garder le rendu visuel le plus proche du rendu initial trouvé dans la vue ui. Ceci pour éviter que tu modifies de manière intempestive des vues qu'on a déjà conçu et validé et altérer le rendu.
+- Le développement des nouvelles interfaces ui, doit rester dans la logique des interfaces concues en terme de cohérente et de consistence ui/ux. Elle peuvent avoir leur spécificité mais doivent respecter les règles ui/ux général du projet pour garantir une certaine uniformité générale, ou cohérence générale
+
+## 🔷 Collaboration rules
+- Toute modification sur /packages/ui/** doit être validée par @habibou.
+- Sync régulier avec les types API fournis par backend.

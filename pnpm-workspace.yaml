@@ -1,0 +1,11 @@
+# MINCOM AVI - Workspace PNPM
+# Ce fichier définit les packages du monorepo
+
+packages:
+  # Applications
+  - "apps/*"
+  # Backend
+  - "backend"
+  # Packages partagés
+  - "packages/*"
+

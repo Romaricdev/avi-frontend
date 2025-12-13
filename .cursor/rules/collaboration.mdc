@@ -1,0 +1,56 @@
+---
+alwaysApply: true
+---
+# CURSOR COLLABORATION RULES — GLOBALES
+
+## 🔷 Architecture du projet (monorepo)
+- /apps/pcavi → Habib
+- /apps/admin-avi → Meli
+- /apps/avi-public → Meli
+- /packages/ui → partagé (Habib lead)
+- /packages/types → partagé
+- /backend → partagé (dual-approval si modifié)
+
+## 🔷 Règles générales
+- Toujours respecter le scope du développeur humain.
+- Aucun fichier ne doit être modifié hors du périmètre demandé.
+- Toute pull request générée par Cursor doit être un **draft PR**.
+- Tout fichier modifié automatiquement doit contenir :
+
+## 🔷 Git rules
+- Branches protégées : main, dev
+- Branches autorisées :
+- feat/<scope>/*
+- fix/<scope>/*
+- chore/<scope>/*
+- Fusion vers dev → 1 approbation min  
+- Fusion vers main → 2 approbations + CI green
+
+## 🔷 Tests & CI obligatoires
+- Lint, TypeScript, Tests unitaires
+- Build Next.js pour les apps modifiées
+- Prisma migrate check
+- Aucune PR ne doit être mergée si les tests échouent.
+
+## 🔷 Règles anti-conflit
+- Cursor ne doit jamais :
+- renommer des dossiers complets
+- déplacer des fichiers hors scope
+- supprimer du code backend sans consigne
+- écrire dans le code d'un autre développeur
+
+## 🔷 Contrats API
+- Toute modification de DTO, types, ou endpoints backend nécessite :
+- Mise à jour automatique des types partagés dans /packages/types
+- Documentation dans la PR
+- Double review Habib + Meli
+
+## 🔷 Règles pour travail simultané
+- Les modifications dans /packages/ui doivent toujours être annoncées.
+- Utiliser des branch names explicites :
+- feat/pcavi/editor-autosave
+- feat/admin-avi/publication-ui
+- feat/avi-public/article-page
+
+## 🔷 Objectif global
+Assurer un développement stable, prévisible, reproductible et compatible avec l’ensemble du système, tout en permettant à Cursor d’aider efficacement sans jamais écraser le travail humain.
