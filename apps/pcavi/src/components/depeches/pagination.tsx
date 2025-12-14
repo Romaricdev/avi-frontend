@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Pagination — Composant de pagination
+ * Pagination — Composant de pagination enrichi
  */
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -13,79 +13,95 @@ interface PaginationProps {
   onPageChange?: (page: number) => void;
 }
 
-export function Pagination({ currentPage, totalPages, onPageChange: _onPageChange }: PaginationProps) {
+export function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
-  // Show max 5 pages
   const getVisiblePages = () => {
     if (totalPages <= 5) return pages;
-    
     if (currentPage <= 3) return pages.slice(0, 5);
     if (currentPage >= totalPages - 2) return pages.slice(-5);
-    
     return pages.slice(currentPage - 3, currentPage + 2);
   };
 
   const visiblePages = getVisiblePages();
 
+  const handlePageChange = (page: number) => {
+    if (onPageChange && page >= 1 && page <= totalPages) {
+      onPageChange(page);
+    }
+  };
+
   return (
-    <div className="mt-4 flex items-center justify-between">
+    <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-sm text-gray-500">
-        Page {currentPage} sur {totalPages}
+        Page <span className="font-medium text-gray-900">{currentPage}</span> sur{' '}
+        <span className="font-medium text-gray-900">{totalPages}</span>
       </p>
 
       <div className="flex items-center gap-1">
         <button
+          onClick={() => handlePageChange(currentPage - 1)}
           disabled={currentPage === 1}
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-white text-gray-600 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn btn-secondary px-3 py-2 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <ChevronLeft className="h-4 w-4" />
+          <span className="hidden sm:inline">Précédent</span>
         </button>
 
-        {visiblePages[0] > 1 && (
-          <>
-            <button className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-white text-sm font-medium text-gray-600 hover:bg-gray-50">
-              1
-            </button>
-            {visiblePages[0] > 2 && (
-              <span className="px-2 text-gray-400">...</span>
-            )}
-          </>
-        )}
+        <div className="hidden sm:flex items-center gap-1 mx-2">
+          {visiblePages[0] > 1 && (
+            <>
+              <button
+                onClick={() => handlePageChange(1)}
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors"
+              >
+                1
+              </button>
+              {visiblePages[0] > 2 && (
+                <span className="px-1 text-gray-400">…</span>
+              )}
+            </>
+          )}
 
-        {visiblePages.map((page) => (
-          <button
-            key={page}
-            className={cn(
-              'flex h-9 w-9 items-center justify-center rounded-lg border text-sm font-medium',
-              page === currentPage
-                ? 'border-[#2273BB] bg-[#2273BB] text-white'
-                : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
-            )}
-          >
-            {page}
-          </button>
-        ))}
-
-        {visiblePages[visiblePages.length - 1] < totalPages && (
-          <>
-            {visiblePages[visiblePages.length - 1] < totalPages - 1 && (
-              <span className="px-2 text-gray-400">...</span>
-            )}
-            <button className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-white text-sm font-medium text-gray-600 hover:bg-gray-50">
-              {totalPages}
+          {visiblePages.map((page) => (
+            <button
+              key={page}
+              onClick={() => handlePageChange(page)}
+              className={cn(
+                'flex h-9 w-9 items-center justify-center rounded-lg text-sm font-medium transition-colors',
+                page === currentPage
+                  ? 'bg-[#2273BB] text-white'
+                  : 'text-gray-600 hover:bg-gray-100'
+              )}
+            >
+              {page}
             </button>
-          </>
-        )}
+          ))}
+
+          {visiblePages[visiblePages.length - 1] < totalPages && (
+            <>
+              {visiblePages[visiblePages.length - 1] < totalPages - 1 && (
+                <span className="px-1 text-gray-400">…</span>
+              )}
+              <button
+                onClick={() => handlePageChange(totalPages)}
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors"
+              >
+                {totalPages}
+              </button>
+            </>
+          )}
+        </div>
 
         <button
+          onClick={() => handlePageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-white text-gray-600 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn btn-secondary px-3 py-2 disabled:opacity-50 disabled:cursor-not-allowed"
         >
+          <span className="hidden sm:inline">Suivant</span>
           <ChevronRight className="h-4 w-4" />
         </button>
       </div>
     </div>
   );
 }
-

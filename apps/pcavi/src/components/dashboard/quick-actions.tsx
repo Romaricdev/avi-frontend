@@ -1,63 +1,117 @@
+'use client';
+
 /**
- * QuickActions — Actions rapides Dashboard
+ * QuickActions — Actions rapides enrichies
  */
 
 import Link from 'next/link';
-import { PenSquare, ClipboardCheck, FileSearch, Upload } from 'lucide-react';
+import { PenSquare, ClipboardCheck, Library, Upload, ArrowRight, LucideIcon } from 'lucide-react';
+import { cn } from '@avi/ui';
 
-const actions = [
+interface QuickAction {
+  label: string;
+  description: string;
+  href: string;
+  icon: LucideIcon;
+  variant: 'primary' | 'warning' | 'neutral' | 'success';
+  badge?: number;
+}
+
+const actions: QuickAction[] = [
   {
-    label: 'Rédiger une dépêche',
-    description: 'Créer une nouvelle dépêche',
+    label: 'Rédiger',
+    description: 'Nouvelle dépêche',
     href: '/rediger',
     icon: PenSquare,
-    color: 'bg-[#2273BB] hover:bg-[#1a5a94]',
+    variant: 'primary',
   },
   {
     label: 'À valider',
-    description: 'Voir les dépêches en attente',
+    description: 'Dépêches en attente',
     href: '/depeches/a-valider',
     icon: ClipboardCheck,
-    color: 'bg-amber-500 hover:bg-amber-600',
+    variant: 'warning',
+    badge: 12,
   },
   {
     label: 'Librairie',
-    description: 'Rechercher une dépêche',
+    description: 'Rechercher',
     href: '/librairie',
-    icon: FileSearch,
-    color: 'bg-gray-600 hover:bg-gray-700',
+    icon: Library,
+    variant: 'neutral',
   },
   {
     label: 'Importer',
-    description: 'Importer un document',
+    description: 'Document externe',
     href: '/rediger/importer',
     icon: Upload,
-    color: 'bg-green-600 hover:bg-green-700',
+    variant: 'success',
   },
 ];
 
+const variantStyles = {
+  primary: {
+    bg: 'bg-[#2273BB]',
+    bgHover: 'hover:bg-[#1a5a94]',
+    iconBg: 'bg-white/20',
+  },
+  warning: {
+    bg: 'bg-amber-500',
+    bgHover: 'hover:bg-amber-600',
+    iconBg: 'bg-white/20',
+  },
+  neutral: {
+    bg: 'bg-gray-700',
+    bgHover: 'hover:bg-gray-800',
+    iconBg: 'bg-white/20',
+  },
+  success: {
+    bg: 'bg-emerald-600',
+    bgHover: 'hover:bg-emerald-700',
+    iconBg: 'bg-white/20',
+  },
+};
+
 export function QuickActions() {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white">
+    <div className="card overflow-hidden">
       <div className="border-b border-gray-100 px-5 py-4">
         <h3 className="font-semibold text-gray-900">Actions rapides</h3>
       </div>
-      <div className="grid grid-cols-2 gap-3 p-4">
-        {actions.map((action) => {
+
+      <div className="p-4 space-y-3">
+        {actions.map((action, index) => {
           const Icon = action.icon;
+          const styles = variantStyles[action.variant];
+
           return (
             <Link
               key={action.label}
               href={action.href}
-              className={`flex flex-col items-center rounded-lg p-4 text-white transition-colors ${action.color}`}
+              className={cn(
+                'relative flex items-center gap-4 rounded-xl p-4 text-white transition-all group animate-slide-up',
+                styles.bg,
+                styles.bgHover
+              )}
+              style={{ animationDelay: `${index * 50}ms` }}
             >
-              <Icon className="mb-2 h-6 w-6" />
-              <span className="text-center text-sm font-medium">
-                {action.label}
-              </span>
-              <span className="mt-0.5 text-center text-xs opacity-80">
-                {action.description}
-              </span>
+              <div className={cn('rounded-lg p-2.5', styles.iconBg)}>
+                <Icon className="h-5 w-5" />
+              </div>
+
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2">
+                  <span className="font-semibold">{action.label}</span>
+                  {action.badge && (
+                    <span className="flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-white/25 px-1.5 text-xs font-bold">
+                      {action.badge}
+                    </span>
+                  )}
+                </div>
+                <span className="text-sm text-white/70">{action.description}</span>
+              </div>
+
+              <ArrowRight className="h-5 w-5 opacity-50 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
             </Link>
           );
         })}
@@ -65,4 +119,3 @@ export function QuickActions() {
     </div>
   );
 }
-

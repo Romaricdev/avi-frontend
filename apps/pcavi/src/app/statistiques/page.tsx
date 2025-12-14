@@ -1,7 +1,10 @@
+'use client';
+
 /**
- * Page Statistiques — Tableaux de bord analytiques
+ * Page Statistiques — Tableaux de bord analytiques avec export mockée
  */
 
+import { useState } from 'react';
 import {
   TrendingUp,
   TrendingDown,
@@ -14,6 +17,7 @@ import {
 } from 'lucide-react';
 import { MainLayout } from '@/components/layout';
 import { cn } from '@avi/ui';
+import { useToast } from '@/components/ui';
 
 const stats = [
   {
@@ -70,7 +74,20 @@ const topEntites = [
 ];
 
 export default function StatistiquesPage() {
+  const { showToast } = useToast();
+  const [isExporting, setIsExporting] = useState(false);
   const maxValue = Math.max(...monthlyData.map((d) => d.value));
+
+  const handleExport = async () => {
+    setIsExporting(true);
+    showToast('Génération du rapport en cours...', 'info');
+    
+    // Simulation de l'export
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    
+    setIsExporting(false);
+    showToast('Rapport statistiques exporté avec succès', 'success');
+  };
 
   return (
     <MainLayout
@@ -88,9 +105,17 @@ export default function StatistiquesPage() {
             <option>Personnalisé</option>
           </select>
         </div>
-        <button className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">
-          <Download className="h-4 w-4" />
-          Exporter le rapport
+        <button 
+          onClick={handleExport}
+          disabled={isExporting}
+          className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+        >
+          {isExporting ? (
+            <span className="h-4 w-4 border-2 border-gray-400/30 border-t-gray-600 rounded-full animate-spin" />
+          ) : (
+            <Download className="h-4 w-4" />
+          )}
+          {isExporting ? 'Export en cours...' : 'Exporter le rapport'}
         </button>
       </div>
 

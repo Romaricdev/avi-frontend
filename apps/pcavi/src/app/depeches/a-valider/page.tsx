@@ -1,3 +1,5 @@
+'use client';
+
 /**
  * Page À valider — Dépêches à valider
  */
